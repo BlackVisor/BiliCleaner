@@ -1,13 +1,18 @@
 import {useEffect, useRef, useState} from "react";
-import {$window} from "../config/global.ts";
+
+const defaultUserId = 666
 
 export const useUserId = () => {
     const [userId, setUserId] = useState<number>(0)
     const checkTimes = useRef<number>(0)
     useEffect(() => {
         const getUserId = () => {
-            // 本地开发时需将unsafeWindow替换成window
-            return $window?.__INITIAL_STATE__?.userInfo?.mid || $window?.__INITIAL_STATE__?.user?.mid || 0
+            const userId = document.querySelector('.header-entry-avatar')
+                ?.closest('a')
+                ?.href
+                ?.match(/space\.bilibili\.com\/(\d+)/)?.[1]
+
+            return Number(userId || defaultUserId)
         }
         const currentUserId = getUserId()
         if (currentUserId) {
